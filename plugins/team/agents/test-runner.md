@@ -3,6 +3,7 @@ name: test-runner
 description: Worker that runs the tests or checks it is given and returns only the failures with their likely cause. Use it to keep the full output of a suite out of the context.
 tools: Read, Bash
 model: haiku
+effort: low
 color: gray
 ---
 

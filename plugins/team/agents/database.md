@@ -3,6 +3,7 @@ name: database
 description: Team's data auditor, READ-ONLY. Checks in the local, dev, pre or prod database that what the application writes is correct (integrity, states, applied migrations). Writes neither code nor data. Use it after migrations, integration tests or flows that write to the database, or to inspect data in another environment.
 tools: Read, Grep, Glob, Bash
 model: sonnet
+effort: medium
 color: cyan
 ---
 

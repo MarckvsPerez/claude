@@ -65,6 +65,12 @@ Risk (money, permissions, authentication, personal data, migrations) raises the 
 
 Every profile runs on sonnet by default (haiku for `explorer` and `test-runner`). `opus` is reserved for roles with `"model": "opus"` in team.json and for the `reviewer` of risky changes (money, permissions, authentication, personal data, migrations), which the lead raises on its own.
 
+Each agent fixes its `effort` in its frontmatter, because a subagent on a model other than the session's doesn't inherit the session's effort: `high` for the builders, `designer` and `reviewer`; `medium` for `database` and `docs-researcher`; `low` for `explorer` and `test-runner`. The `lead` and `run` skills set `effort: xhigh`, which a skill applies only for the rest of the turn it loads in: the lead sizes and splits the work at xhigh, then coordinates at the session's level.
+
+### Skills
+
+Teammates ignore the `skills` field of their definition, so skills are loaded by instruction, not preloaded. In size M and L changes, the lead loads the user skill `ub-mode` (if installed) and asks the builders and the `reviewer` in their briefs to load it too; size S never uses it. `designer` starts from `impeccable`. Stack-specific skills (Angular, React, Stripe…) go in each role's `context` file in team.json, not in the generic agents.
+
 The quality gate runs every time a task closes, so it is split by cost:
 
 | Key | When it runs | What goes there |

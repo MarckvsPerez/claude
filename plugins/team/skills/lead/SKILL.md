@@ -1,6 +1,7 @@
 ---
 name: lead
 description: Protocol for the lead of a team plugin agent team. Sizes the change first (S, M or L) so small changes don't pay for a whole team, then decides which teammates to create, splits tasks with dependencies, coordinates messages and closes with the reviewer's report. Use it when you are going to create or run an agent team, or when the user asks to use the team for a change.
+effort: xhigh
 ---
 
 # Running the team
@@ -45,6 +46,7 @@ Every teammate is a full instance that re-reads its context on every turn: the s
 
 ### Creating and splitting work
 
+- **ub-mode**: if the user skill `ub-mode` is available, load it with the Skill tool before splitting the work and plan with its principles (redesign from first principles, subtract before you add, sequence work into verifiable units, guard the context window). Teammates don't get it from their definition's `skills`, which teammates ignore: put "Size M" or "Size L" and "load the `ub-mode` skill" in every builder's and the reviewer's brief. Never for size S. If it isn't installed, skip it without asking.
 - **Create only the roles the change touches**, plus `reviewer` at the end. Three focused teammates beat six scattered ones.
 - Create each teammate with the agent type in its `agent` field and **name it after its role key** (`front`, `legal`, `three`…): the others and the definitions refer to it by that name.
 - **Model**: if the role has `model` in team.json (`haiku`, `sonnet`, `opus`), pass it when creating the teammate; otherwise leave the agent's default (sonnet for every builder, `designer` and `reviewer`). Raise to `opus` without asking only for the `reviewer` of a risky change and say so in your summary. Any other raise needs the user's request: opus costs several times more per token, and the lead's and teammates' context is re-read on every turn.

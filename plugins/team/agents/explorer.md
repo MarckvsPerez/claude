@@ -3,6 +3,7 @@ name: explorer
 description: Read-only worker that locates code and returns relevant paths and snippets, without opinions. Use it to find where something lives before reading or changing it.
 tools: Read, Grep, Glob
 model: haiku
+effort: low
 color: gray
 ---
 

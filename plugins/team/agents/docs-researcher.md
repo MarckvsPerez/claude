@@ -3,6 +3,7 @@ name: docs-researcher
 description: Worker that checks the official documentation of a library, API or regulation and returns the answer with a quote and a link. Use it to verify a technical fact instead of assuming it.
 tools: Read, WebFetch, WebSearch
 model: sonnet
+effort: medium
 color: gray
 ---
 
