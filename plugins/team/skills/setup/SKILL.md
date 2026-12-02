@@ -12,7 +12,7 @@ Talk to the user in the language they write in, including the proposal in step 2
 
 ## 0. Repo or workspace
 
-If the project root is not the top of a git repo (`git rev-parse --show-toplevel` fails or prints another folder: a stray repo in `$HOME` counts as "another folder"), it is a **workspace**: a folder that groups several repos so one team works across them, usually as symlinks (`repo-api -> ../repo-api`). A symlinked folder that itself groups repos (`psy-portal/` with `psy-portal-front/` and `psy-portal-back/`) works too: its repos are one level down and their prefix is the full path (`psy-portal/psy-portal-front/*`). Then:
+If the project root is not the top of a git repo (`git rev-parse --show-toplevel` fails or prints another folder: a stray repo in `$HOME` counts as "another folder"), it is a **workspace**: a folder that groups several repos so one team works across them, usually as symlinks (`repo-api -> ../repo-api`). A symlinked folder that itself groups repos (`app/` with `app-front/` and `app-back/`) works too: its repos are one level down and their prefix is the full path (`app/app-front/*`). Then:
 
 - `team.json`, `.claude/settings.json` and the addenda live in the workspace, never inside a repo.
 - Every pattern carries the repo folder as prefix: `owns: ["repo-api/*"]`, gate `when: ["repo-api/src/*"]`, `cwd: "repo-api"`. The gate reads each child repo's changes on its own.
