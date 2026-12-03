@@ -75,5 +75,14 @@ expect none 'rm file.txt'
 expect none 'git restore --staged src/a.ts'
 expect none 'git checkout -b feature/new'
 
+echo "== without jq: fails closed"
+# A PATH with bash and nothing else: the guard must block (exit 2), not let everything through.
+NOJQ="$(mktemp -d)"
+ln -s "$(command -v bash)" "$NOJQ/bash"
+printf '%s' '{"tool_name":"Bash","tool_input":{"command":"git status"}}' | PATH="$NOJQ" CLAUDE_PROJECT_DIR="$PROJECT" "$GUARD" >/dev/null 2>&1
+got=$?
+rm -rf "$NOJQ"
+if [[ "$got" == 2 ]]; then PASS=$((PASS + 1)); else FAIL=$((FAIL + 1)); echo "FAIL: without jq expected exit 2 (blocked), got $got"; fi
+
 echo "$PASS passed, $FAIL failed"
 (( FAIL == 0 ))

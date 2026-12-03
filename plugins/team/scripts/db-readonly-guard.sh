@@ -17,6 +17,14 @@
 set -uo pipefail
 
 INPUT="$(cat)"
+# Without jq it can't tell the project or the calling agent. It stays out of the way only where it
+# can prove there is no team.json; anywhere else it fails closed (exit 2 blocks the call) instead
+# of letting the database agent write with no sign of it.
+if ! command -v jq >/dev/null 2>&1; then
+  [[ -n "${CLAUDE_PROJECT_DIR:-}" && ! -f "$CLAUDE_PROJECT_DIR/.claude/team.json" ]] && exit 0
+  echo "The team plugin needs jq to keep the database agent read-only and jq is not installed, so it blocks the call. Ask the user to install it: brew install jq" >&2
+  exit 2
+fi
 ROOT="${CLAUDE_PROJECT_DIR:-$(jq -r '.cwd // empty' <<<"$INPUT")}"
 CONFIG="$ROOT/.claude/team.json"
 [[ -f "$CONFIG" ]] || exit 0

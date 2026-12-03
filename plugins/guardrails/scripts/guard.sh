@@ -14,6 +14,13 @@
 
 set -uo pipefail
 
+# Without jq the command can't be read. Failing open would turn every rule off with no sign of
+# it, so it fails closed: exit 2 blocks the call and the message says why.
+if ! command -v jq >/dev/null 2>&1; then
+  echo "guardrails needs jq to check this command and jq is not installed, so it blocks the call instead of letting everything through. Ask the user to install it: brew install jq" >&2
+  exit 2
+fi
+
 INPUT="$(cat)"
 CMD="$(jq -r '.tool_input.command // empty' <<<"$INPUT" 2>/dev/null)"
 [[ -n "$CMD" ]] || exit 0

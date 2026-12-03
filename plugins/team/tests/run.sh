@@ -35,6 +35,13 @@ check "guard: main session is not filtered" 0 "$(guard '' 'ls')"
 check "guard: repo database agent from team.json" 2 "$(guard_in "$TMP/guard-custom" data-auditor 'mysql -uroot')"
 check "guard: repo without team.json is left alone" 0 "$(guard_in "$TMP/guard-none" database '.claude/bin/db-query.sh <<x')"
 
+# Without jq: fails closed in a team project, stays out of the way where there is no team.json.
+NOJQ="$TMP/nojq"
+mkdir -p "$NOJQ" && ln -s "$(command -v bash)" "$NOJQ/bash" && ln -s "$(command -v cat)" "$NOJQ/cat"
+guard_nojq() { printf '%s' '{"agent_type":"team:database","tool_name":"Bash","tool_input":{"command":"mysql -uroot"}}' | PATH="$NOJQ" CLAUDE_PROJECT_DIR="$1" "$PLUGIN/scripts/db-readonly-guard.sh" >/dev/null 2>&1; echo $?; }
+check "guard without jq: team project fails closed" 2 "$(guard_nojq "$TMP/guard")"
+check "guard without jq: repo without team.json is left alone" 0 "$(guard_nojq "$TMP/guard-none")"
+
 # Read and Grep: the database agent never sees the credentials.
 G="$TMP/guard-files"
 mkdir -p "$G/.claude" "$G/env" "$G/migrations" "$G/src/config"

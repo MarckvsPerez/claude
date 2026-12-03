@@ -16,6 +16,8 @@ The phase skills (`sdd-init`, `sdd-explore`, `sdd-apply`, `sdd-verify`…) and `
 
 ## Install
 
+Requires the phase skills above in `~/.claude/skills/`: the plugin only ships the orchestrator. Add the marketplace first ([main README](../../README.md#install)), or refresh it if you already have it:
+
 ```bash
 claude plugin marketplace update marcperez-plugins
 claude plugin install sdd@marcperez-plugins

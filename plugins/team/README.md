@@ -105,10 +105,11 @@ The `PreToolUse` guard limits the agent's Bash to `db-query` with a quoted hered
 
 ## Install
 
-Once, from a terminal:
+Requires `jq`, the `mysql` client for the `database` agent and `node`/`npm` for Miniverse ([requirements](../../README.md#requirements)). Without `jq`, the database guard fails closed: it blocks every call in a project with `.claude/team.json` until you install it.
+
+Once, from a terminal, after adding the marketplace ([main README](../../README.md#install)):
 
 ```bash
-claude plugin marketplace add ~/Code/agent-team-kit
 claude plugin install team@marcperez-plugins
 ```
 

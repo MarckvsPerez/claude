@@ -30,7 +30,9 @@ It watches `Bash`, `Monitor` and the desktop app's terminal (`mcp__terminal__run
 
 ## Install
 
-This plugin goes **global and enabled**, because these are rules for all your projects:
+Requires **`jq`**: the guard reads every command with it. Without it, it fails closed and blocks every command until you install it (`brew install jq`), instead of silently letting everything through.
+
+Add the marketplace first ([main README](../../README.md#install)). This plugin goes **global and enabled**, because these are rules for all your projects:
 
 ```bash
 claude plugin install guardrails@marcperez-plugins
